@@ -1,0 +1,23 @@
+main {
+}
+
+.title {
+}
+
+#title {
+}
+
+.span-inactive {
+  background-color: red;
+}
+
+.span-active {
+  display: inline-block;
+  width: 200px;
+  height: 200px;
+  background-color: green;
+}
+
+.main-class {
+  background-color: blue;
+}
