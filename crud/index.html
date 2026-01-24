@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake Store Products</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>Fake Store Products</h1>
+
+    <div class="controls">
+      <label for="filter">კატეგორიები</label>
+      <select id="filter">
+        <option value="all">ყველა</option>
+        <option value="men's clothing">კაცების ტანისამოსი</option>
+        <option value="jewelery">აქსესუარები</option>
+        <option value="electronics">ელექტრონული მოწყობილობები</option>
+        <option value="women's clothing">ქალების ტანისამოსი</option>
+      </select>
+
+      <label for="sort">დალაგება: </label>
+      <select id="sort">
+        <option value="">Default</option>
+        <option value="price-asc">ფასის ზრდადობით</option>
+        <option value="price-desc">ფასის კლებადობით</option>
+        <option value="title-asc">ანბანის ზრდადობა</option>
+        <option value="title-desc">ანბანის კლებადობა</option>
+      </select>
+    </div>
+    <div id="status" class="status">Loading products...</div>
+    <div id="products" class="products"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
