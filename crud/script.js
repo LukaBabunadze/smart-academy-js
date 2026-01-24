@@ -2,7 +2,6 @@ const prodcutsContainer = document.getElementById("products");
 const statusEl = document.getElementById("status");
 const sortSelect = document.getElementById("sort");
 const filterSelect = document.getElementById("filter");
-console.log(filterSelect);
 
 let products = [];
 let currentSort = "";
@@ -35,23 +34,33 @@ const renderProducts = (list) => {
   });
 };
 
-const sortProducts = (type) => {
-  const sortedProducts = [...products];
-  if (type === "price-asc") {
-    sortedProducts.sort((a, b) => a.price - b.price);
-  } else if (type === "price-desc") {
-    sortedProducts.sort((a, b) => b.price - a.price);
-  } else if (type === "title-asc") {
-    sortedProducts.sort((a, b) => a.title.localeCompare(b.title));
-  } else if (type === "title-desc") {
-    sortedProducts.sort((a, b) => b.title.localeCompare(a.title));
+const applyFilterAndSort = () => {
+  let result = [...products];
+
+  if (currentFilter !== "all") {
+    result = result.filter((prod) => prod.category === currentFilter);
   }
-  return sortedProducts;
+
+  if (currentSort === "price-asc") {
+    result.sort((a, b) => a.price - b.price);
+  } else if (currentSort === "price-desc") {
+    result.sort((a, b) => b.price - a.price);
+  } else if (currentSort === "title-asc") {
+    result.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (currentSort === "title-desc") {
+    result.sort((a, b) => b.title.localeCompare(a.title));
+  }
+  renderProducts(result);
 };
 
 sortSelect.addEventListener("change", (event) => {
-  const sorted = sortProducts(event.target.value);
-  renderProducts(sorted);
+  currentSort = event.target.value;
+  applyFilterAndSort();
+});
+
+filterSelect.addEventListener("change", (event) => {
+  currentFilter = event.target.value;
+  applyFilterAndSort();
 });
 
 fetchProducts();
