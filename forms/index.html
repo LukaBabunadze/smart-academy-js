@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form + Validation + Popup</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <form id="registerForm">
+    <h2>ავტორიზაცია</h2>
+
+    <label>
+      Email:
+      <input type="text" id="email" />
+    </label>
+    <small class="error" id="emailError"></small>
+
+    <label>
+      Password:
+      <input type="password" id="password" value="m38rmF$"/>
+    </label>
+    <small class="error" id="passwordError"></small>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <p>ფორმა წარმატებით გაიგზავნა ✅</p>
+      <button id="closeModal">დახურვა</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
